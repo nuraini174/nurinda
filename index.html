@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Katalog Buku Bu Ani</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:linear-gradient(135deg,#fdfbfb,#ebedee);
+  color:#333
+}
+header{
+  background:linear-gradient(135deg,#2c3e50,#4ca1af);
+  color:white;
+  padding:45px 20px;
+  text-align:center
+}
+.container{
+  max-width:1200px;
+  margin:40px auto;
+  padding:0 20px
+}
+
+.controls{
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:15px
+}
+.controls input,
+.controls select,
+.controls button{
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #ccc;
+  font-size:14px;
+  flex:1
+}
+
+.counter{
+  margin-bottom:20px;
+  font-size:14px;
+  color:#555
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:25px
+}
+
+.card{
+  background:white;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(0,0,0,.08);
+  overflow:hidden;
+  transition:.3s;
+  position:relative
+}
+.card:hover{transform:translateY(-8px)}
+.card img{
+  width:100%;
+  height:230px;
+  object-fit:cover
+}
+
+.tag{
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:#ff7675;
+  color:white;
+  font-size:11px;
+  padding:4px 10px;
+  border-radius:20px
+}
+.tag.populer{
+  background:#f1c40f;
+  color:#333
+}
+
+.content{padding:15px}
+.card h3{font-size:16px;margin:5px 0}
+.card span{font-size:13px;color:#777}
+.badge{
+  display:inline-block;
+  padding:4px 10px;
+  font-size:12px;
+  border-radius:20px;
+  background:#e0f2f1;
+  color:#00796b
+}
+.rating{color:#f1c40f;font-size:14px}
+.fav{
+  float:right;
+  cursor:pointer;
+  font-size:18px
+}
+
+.card button{
+  margin-top:12px;
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:#4ca1af;
+  color:white;
+  cursor:pointer
+}
+
+/* CONTACT */
+.contact{
+  margin-top:70px;
+  background:white;
+  padding:40px 20px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+  text-align:center
+}
+.contact h2{margin-bottom:10px}
+.contact p{color:#555}
+.contact a{
+  display:inline-block;
+  margin-top:15px;
+  padding:12px 25px;
+  background:#25d366;
+  color:white;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:600
+}
+
+.card{
+  background:white;
+  border-radius:16px;
+  padding:25px;
+  margin-bottom:30px;
+  box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+button{
+  padding:10px 14px;
+  border:none;
+  border-radius:8px;
+  background:#4ca1af;
+  color:white;
+  cursor:pointer;
+  margin-top:8px;
+}
+
+button.warning{background:#f39c12}
+button.danger{background:#e74c3c}
+
+input{
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+}
+
+th,td{
+  padding:10px;
+  border-bottom:1px solid #ddd;
+  text-align:center;
+}
+
+th{background:#ecf0f1}
+
+
+/* FOOTER */
+footer{
+  margin-top:60px;
+  background:#2c3e50;
+  color:white;
+  text-align:center;
+  padding:20px
+}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  justify-content:center;
+  align-items:center
+}
+.modal-content{
+  background:white;
+  width:90%;
+  max-width:420px;
+  border-radius:18px;
+  padding:20px
+}
+.modal img{width:100%;border-radius:12px}
+.close{text-align:right;cursor:pointer;font-weight:bold}
+
+/* DARK MODE */
+body.dark{
+  background:#121212;
+  color:#eee
+}
+body.dark header,
+body.dark footer{
+  background:#1e1e1e
+}
+body.dark .card,
+body.dark .contact,
+body.dark .modal-content{
+  background:#1f1f1f
+}
+body.dark input,
+body.dark select,
+body.dark button{
+  background:#222;
+  color:white;
+  border:1px solid #444
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>📚 Katalog Buku Bu Ani</h1>
+  <p>Koleksi buku lengkap & berkualitas</p>
+</header>
+
+<div class="container">
+
+  <div class="controls">
+    <input type="text" id="search" placeholder="Cari judul buku...">
+
+    <select id="filter">
+      <option value="all">Semua Kategori</option>
+      <option>Novel</option>
+      <option>Pendidikan</option>
+      <option>Komik</option>
+      <option>Pengembangan Diri</option>
+      <option>Psikologi</option>
+    </select>
+
+    <select id="sort">
+      <option value="az">Judul A–Z</option>
+      <option value="za">Judul Z–A</option>
+    </select>
+
+    <select id="favFilter">
+      <option value="all">Semua</option>
+      <option value="fav">Favorit ❤️</option>
+    </select>
+
+    <button onclick="toggleDark()">🌙</button>
+  </div>
+
+  <div class="counter" id="counter"></div>
+  <div class="grid" id="listBuku"></div>
+
+  <!-- CONTACT -->
+  <div class="contact">
+    <h2>📞 Hubungi Bu Ani</h2>
+    <p>Ingin memesan atau tanya stok buku?</p>
+    <a href="https://wa.me/085807189727" target="_blank">Chat WhatsApp</a>
+  </div>
+
+</div>
+
+    <!-- ================= CRUD PEMINJAMAN BUKU ================= -->
+<section style="margin:60px auto;max-width:1100px;padding:0 20px">
+
+  <div class="card">
+    <h2>📦 Peminjaman Buku</h2>
+    <p>Kelola peminjaman buku secara sederhana</p>
+
+    <input type="hidden" id="indexEdit">
+
+    <input type="text" id="judul" placeholder="Judul Buku">
+    <input type="text" id="penulis" placeholder="Penulis Buku">
+    <input type="number" id="stok" placeholder="Jumlah Stok">
+
+    <button onclick="simpan()">💾 Simpan</button>
+    <button onclick="resetForm()" class="warning">🔄 Reset</button>
+  </div>
+
+  <div class="card">
+    <h2>📚 Daftar Buku & Peminjaman</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Judul</th>
+          <th>Penulis</th>
+          <th>Stok</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="listBuku"></tbody>
+    </table>
+  </div>
+
+</section>
+
+
+<footer>
+  <p>© 2026 Katalog Buku Bu Ani | Dibuat dengan ❤️</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div class="close" onclick="closeModal()">✖</div>
+    <img id="mImg">
+    <h3 id="mJudul"></h3>
+    <p id="mPenulis"></p>
+    <p id="mDesc"></p>
+  </div>
+</div>
+
+<script>
+/* ================== DATA KATALOG ================== */
+let katalogBuku = [
+ {judul:"Izmi & Lila",penulis:"Andrea Hirata",kategori:"Novel",
+  img:"https://down-id.img.susercontent.com/file/sg-11134201-7rbm9-lpvwr5po9lon80",
+  desc:"Novel inspiratif tentang perjuangan pendidikan.",rating:5,fav:false,tag:"Baru"},
+ {judul:"Cinta Tak Kenal Kasta",penulis:"Ahmad Fuadi",kategori:"Novel",
+  img:"https://tse1.mm.bing.net/th/id/OIP.F-gpGE15oUjyrwq_wu3qMQHaHa",
+  desc:"Kisah perjuangan meraih mimpi.",rating:4,fav:false,tag:"Populer"},
+ {judul:"Atomic Habits",penulis:"James Clear",kategori:"Pengembangan Diri",
+  img:"https://tse4.mm.bing.net/th/id/OIP.hY00RV_igXSJHZ5ks8LDsgHaEs",
+  desc:"Membangun kebiasaan positif.",rating:5,fav:false,tag:"Populer"}
+];
+
+const grid = document.querySelector(".grid");
+const counter = document.getElementById("counter");
+const search = document.getElementById("search");
+const filter = document.getElementById("filter");
+const sort = document.getElementById("sort");
+const favFilter = document.getElementById("favFilter");
+
+function renderKatalog(){
+ grid.innerHTML="";
+ let data = katalogBuku.filter(b=>{
+  if(favFilter.value==="fav" && !b.fav) return false;
+  return b.judul.toLowerCase().includes(search.value.toLowerCase()) &&
+    (filter.value==="all" || b.kategori===filter.value);
+ });
+
+ data.sort((a,b)=>sort.value==="az"
+  ?a.judul.localeCompare(b.judul)
+  :b.judul.localeCompare(a.judul)
+ );
+
+ counter.innerText=`Menampilkan ${data.length} buku`;
+
+ data.forEach((b,i)=>{
+  grid.innerHTML+=`
+  <div class="card">
+    ${b.tag?`<div class="tag ${b.tag==='Populer'?'populer':''}">${b.tag}</div>`:""}
+    <img src="${b.img}">
+    <div class="content">
+      <span class="fav" onclick="fav(${i})">${b.fav?'❤️':'🤍'}</span>
+      <h3>${b.judul}</h3>
+      <div class="rating">${"★".repeat(b.rating)}</div>
+      <div class="badge">${b.kategori}</div><br>
+      <span>${b.penulis}</span>
+      <button onclick='detail(${JSON.stringify(b)})'>Detail</button>
+    </div>
+  </div>`;
+ });
+}
+
+function fav(i){
+ katalogBuku[i].fav = !katalogBuku[i].fav;
+ renderKatalog();
+}
+
+function toggleDark(){
+ document.body.classList.toggle("dark");
+}
+
+function detail(b){
+ modal.style.display="flex";
+ mImg.src=b.img;
+ mJudul.innerText=b.judul;
+ mPenulis.innerText="Penulis: "+b.penulis;
+ mDesc.innerText=b.desc;
+}
+
+function closeModal(){
+ modal.style.display="none";
+}
+
+search.oninput = renderKatalog;
+filter.onchange = renderKatalog;
+sort.onchange = renderKatalog;
+favFilter.onchange = renderKatalog;
+
+renderKatalog();
+
+/* ================== CRUD PEMINJAMAN ================== */
+let bukuPinjam = JSON.parse(localStorage.getItem("bukuPinjam")) || [];
+
+const tbody = document.querySelector("tbody");
+
+function renderPinjam(){
+ tbody.innerHTML="";
+ bukuPinjam.forEach((b,i)=>{
+  tbody.innerHTML+=`
+   <tr>
+    <td>${i+1}</td>
+    <td>${b.judul}</td>
+    <td>${b.penulis}</td>
+    <td>${b.stok}</td>
+    <td>
+     <button onclick="edit(${i})">✏️</button>
+     <button class="danger" onclick="hapus(${i})">🗑️</button>
+     <button class="warning" onclick="pinjam(${i})">📕</button>
+    </td>
+   </tr>`;
+ });
+ localStorage.setItem("bukuPinjam", JSON.stringify(bukuPinjam));
+}
+
+function simpan(){
+ const judul = document.getElementById("judul").value;
+ const penulis = document.getElementById("penulis").value;
+ const stok = document.getElementById("stok").value;
+ const idx = document.getElementById("indexEdit").value;
+
+ if(!judul || !penulis || !stok) return alert("Lengkapi data!");
+
+ if(idx===""){
+  bukuPinjam.push({judul,penulis,stok:Number(stok)});
+ }else{
+  bukuPinjam[idx] = {judul,penulis,stok:Number(stok)};
+ }
+ resetForm();
+ renderPinjam();
+}
+
+function edit(i){
+ judul.value=bukuPinjam[i].judul;
+ penulis.value=bukuPinjam[i].penulis;
+ stok.value=bukuPinjam[i].stok;
+ indexEdit.value=i;
+}
+
+function hapus(i){
+ if(confirm("Hapus buku?")){
+  bukuPinjam.splice(i,1);
+  renderPinjam();
+ }
+}
+
+function pinjam(i){
+ if(bukuPinjam[i].stok>0){
+  bukuPinjam[i].stok--;
+  alert("Buku dipinjam");
+ }else{
+  alert("Stok habis");
+ }
+ renderPinjam();
+}
+
+function resetForm(){
+ judul.value="";
+ penulis.value="";
+ stok.value="";
+ indexEdit.value="";
+}
+
+renderPinjam();
+</script>
+
+
+</body>
+</html>
